@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialX</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Floating background circles */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+body::before {
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 5s;
+}
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(40px); }
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    width: 100%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.1);
+    animation: slideDown 1s ease forwards;
+    z-index: 1000;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #fff; }
+    to { text-shadow: 0 0 20px #00f2fe; }
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00f2fe;
+    transform: scale(1.1);
+}
+
+/* STORIES */
+.stories {
+    margin-top: 100px;
+    display: flex;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.story {
+    min-width: 120px;
+    height: 200px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    margin-right: 15px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.4s;
+    position: relative;
+}
+
+.story:hover {
+    transform: scale(1.1) rotate(2deg);
+    box-shadow: 0 0 20px #00f2fe;
+}
+
+/* POSTS */
+.feed {
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.post {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transform: translateY(50px);
+    opacity: 0;
+    transition: 0.6s;
+    position: relative;
+}
+
+.post.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.post:hover {
+    transform: scale(1.02);
+}
+
+/* LIKE BUTTON */
+.like-btn {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.like-btn.liked {
+    color: #ff4b2b;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+/* Floating Button */
+.floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ff4b2b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+    transition: 0.3s;
+}
+
+.floating-btn:hover {
+    transform: rotate(180deg) scale(1.2);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,75,43,0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(255,75,43,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,75,43,0); }
+}
+
+/* Heart burst */
+.heart {
+    position: absolute;
+    color: #ff4b2b;
+    font-size: 24px;
+    animation: fly 1s ease forwards;
+}
+
+@keyframes fly {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-50px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">SocialX</div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Profile</a>
+        <a href="#">Messages</a>
+    </div>
+</div>
+
+<div class="stories">
+    <div class="story">Story 1</div>
+    <div class="story">Story 2</div>
+    <div class="story">Story 3</div>
+    <div class="story">Story 4</div>
+</div>
+
+<div class="feed">
+    <div class="post">
+        <h3>Saad Ullah</h3>
+        <p>This is an animated social media post 🔥</p>
+        <button class="like-btn">❤️ Like (<span>0</span>)</button>
+    </div>
+
+    <div class="post">
+        <h3>Ali Khan</h3>
+        <p>Building my own Facebook-style website!</p>
+        <button class="like-btn">❤️ Like (<span>0</span>)</button>
+    </div>
+</div>
+
+<div class="floating-btn">+</div>
+
+<script>
+// Scroll animation
+const posts = document.querySelectorAll('.post');
+window.addEventListener('scroll', () => {
+    posts.forEach(post => {
+        const rect = post.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50){
+            post.classList.add('show');
+        }
+    });
+});
+
+// Like system
+document.querySelectorAll('.like-btn').forEach(button => {
+    button.addEventListener('click', function(e){
+        let countSpan = this.querySelector('span');
+        let count = parseInt(countSpan.innerText);
+        this.classList.toggle('liked');
+
+        if(this.classList.contains('liked')){
+            countSpan.innerText = count + 1;
+            createHeart(this);
+        } else {
+            countSpan.innerText = count - 1;
+        }
+    });
+});
+
+// Double click like
+document.querySelectorAll('.post').forEach(post => {
+    post.addEventListener('dblclick', function(e){
+        let btn = this.querySelector('.like-btn');
+        if(!btn.classList.contains('liked')){
+            btn.click();
+        }
+    });
+});
+
+function createHeart(button){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    button.parentElement.appendChild(heart);
+
+    setTimeout(()=> heart.remove(), 1000);
+}
+</script>
+
+</body>
+</html>
